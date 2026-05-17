@@ -8,6 +8,8 @@
 const MAX_LOGS = 200;
 
 export function sttLog(...args: any[]): void {
+  if (typeof window === 'undefined') return;
+
   const w = window as any;
   if (!w.__sttLogs) w.__sttLogs = [];
 
@@ -25,14 +27,16 @@ export function sttLog(...args: any[]): void {
 }
 
 /** Call from browser console: enableSTTDebug() */
-(window as any).enableSTTDebug = () => {
-  (window as any).__sttDebug = true;
-  console.log('[STT] Debug enabled. Logs:', (window as any).__sttLogs);
-};
+if (typeof window !== 'undefined') {
+  (window as any).enableSTTDebug = () => {
+    (window as any).__sttDebug = true;
+    console.log('[STT] Debug enabled. Logs:', (window as any).__sttLogs);
+  };
 
-/** Call from browser console: getSTTLogs() */
-(window as any).getSTTLogs = () => {
-  return ((window as any).__sttLogs ?? [])
-    .map((e: any) => `${e.t} ${e.msg}`)
-    .join('\n');
-};
+  /** Call from browser console: getSTTLogs() */
+  (window as any).getSTTLogs = () => {
+    return ((window as any).__sttLogs ?? [])
+      .map((e: any) => `${e.t} ${e.msg}`)
+      .join('\n');
+  };
+}

@@ -17,12 +17,12 @@ npm install even-toolkit
 Scaffold a new app instantly:
 
 ```bash
-npx @even-toolkit/create-even-app my-app
-# or
-npx even-toolkit my-app
+npx even-toolkit daily-brief "Daily Brief" 5174
 ```
 
-Choose from 6 templates: minimal, dashboard, notes, chat, tracker, media.
+By default the Namru fork creates self-contained apps under `apps/<slug>` with SDK `0.0.10`, Even Hub packaging scripts, simulator automation on port `9898`, and a valid `app.json`. Use `--template minimal` for a smaller starter or `--standalone` when you do not want an `apps/` directory.
+
+See [`docs/namru-even-hub-profile.md`](docs/namru-even-hub-profile.md) for the fork policy and [`docs/work-pulse-migration.md`](docs/work-pulse-migration.md) for moving beyond the first-pass `Work Pulse` starter.
 
 ## What's Inside
 
@@ -280,7 +280,7 @@ Automatically detects the best audio source:
 
 ---
 
-## SDK 0.0.9 Support
+## SDK 0.0.10 Support
 
 - Max image size: 288x144
 - IMU control: `bridge.imuEnable()` / `bridge.imuDisable()`

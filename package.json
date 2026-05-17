@@ -377,6 +377,8 @@
   "files": [
     "bin",
     "dist",
+    "docs",
+    "templates",
     "web",
     "glasses",
     "stt",
@@ -385,7 +387,8 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.build.json",
+    "build": "tsc -p tsconfig.build.json && node scripts/fix-dist-imports.mjs",
+    "test:exports": "npm run build && node scripts/smoke-exports.mjs",
     "prepublishOnly": "npm run build"
   },
   "peerDependencies": {
@@ -443,6 +446,7 @@
     "url": "https://github.com/fabioglimb/even-toolkit/issues"
   },
   "dependencies": {
+    "upng-js": "^2.1.0",
     "react-is": "^19.2.4",
     "recharts": "^3.8.0"
   }

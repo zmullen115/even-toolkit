@@ -1,5 +1,5 @@
 /**
- * Glasses SDK Wrapper — replaces @jappyjan/even-better-sdk
+ * Glasses SDK Wrapper
  *
  * Provides managed page/element creation on top of @evenrealities/even_hub_sdk.
  * Fixes: borderRadius spelling, maintained in-house for future SDK updates.
